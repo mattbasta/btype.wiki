@@ -12,12 +12,13 @@ The following is a complete list of precedences:
 1. **Grouping - `,`:** Used inside function calls and certain literals.
 2. **Assignment - `=`:** Declarations must be statements; this only applies to
    assignments used as expressions.
-3. **Logical Binop - `and`, `or`**
-4. **Equality Binop - `==`, `!=`**
-5. **Relational Binop - `<`, `>`, `<=`, ...**
-6. **Addition and Subtraction - `+`, `-`**
-7. **Multiplication and Division - `*`, `/`, `%`**
-8. **Members and Function Calls**
+3. **Logical Or - `or`**
+4. **Logical And - `and`**
+5. **Equality Binop - `==`, `!=`**
+6. **Relational Binop - `<`, `>`, `<=`, ...**
+7. **Addition and Subtraction - `+`, `-`**
+8. **Multiplication and Division - `*`, `/`, `%`**
+9. **Members and Function Calls**
 
 
 Some notes:
