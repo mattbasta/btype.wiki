@@ -97,3 +97,11 @@ An infix operator is an expression, followed by a binary operator, followed by a
 ```
 
 A unary operator is either a `!` or a `-` followed by an expression. All unary operators have the same precedence. All unary operators have a higher precedence than all binary operators.
+
+### Function Calls
+
+```btype
+foo()
+```
+
+A function call is an expression immediately followed by `(`, a comma-delimited list of expressions, and a `)`. Its return type is the return type of the function returned by the expression.
