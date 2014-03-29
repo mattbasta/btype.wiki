@@ -30,6 +30,8 @@ array<contentType>
 
 A `str` is an extension of `array` where the type of the data is fixed as `uint`. No traits are accepted for a `str`.
 
+All methods on this type return a new `str` instance. The type is immutable: modifying it in any way will return a new instance.
+
 #### `asciistr`
 
 This type extends `str`. Unlike `str`, `asciistr` stores each character as a `byte` rather than a `uint`.
@@ -56,27 +58,38 @@ The `func` type has a number of uses:
 
 Because every function that is accessed as an object is passed a context, a context is always used and is always necessary. Global functions are passed a null context since they can never access a lexical scope. Side effect-free functions should be passed a null context as well, since it will be unused (and only serves to prevent the object from being collected).
 
+A `func` type is represented in the following way:
+
+- `uint`: An unsigned integer representing a unique-by-shape\* identifier for the function that is referenced.
+- `funcctx`: A pointer to a function context.
+
+\* "Unique-by-shape" implies that the identifier is unique for all functions that have the same parameter types and return type.
+
 ## Private Types
 
 A number of private types are included in BType that allow the language to perform well while still offering a broad feature set.
 
 ### `byte`
 
-A `byte` is an internal type used to optimize memory use. It is represented as an unsigned 8-bit integer.
+A `byte` is a primitive internal type used to optimize memory use. It is represented as an unsigned 8-bit integer.
 
-This type is used as the storage medium for `asciistr`.
+This type is used as the storage medium for `asciistr` and `staticasciistr`.
 
 ### `uint`
 
 A `uint` is an internal type used to optimize memory use. It is represented as an unsigned 32-bit integer.
 
-This type is used as the storage medium for `str`, as well as for storing length information for arrays.
+This type is used as the storage medium for `str` and `staticstr`, as well as for storing length information for arrays.
 
 ### `staticstr`
 
-A `staticstr` is an internal type that extends `str`. This type is returned by string literals and is used to allow the compiler to include a single copy of each string. The contents of a `staticstr` live outside the heap, meaning their data does not need to be copied for each instance. References to `staticstr`s are simple pointers, meaning they are represented as a 32-bit unsigned integer.
+A `staticstr` is an internal type that extends `str`. This type is returned by string literals and is used to allow the compiler to include a single copy of each string. The content of a `staticstr` is allocated statically at the initialization of the application with a reference count of 1, meaning the content will never be garbage collected.
 
 `staticstr`s cannot be dynamically created.
+
+Because they will never be garbage collected, `staticstr`s may be implemented without (or with noop) finalizers, though it may be impossible to eliminate finalizers in certain targets.
+
+`staticstr`s are immutable. Modifying a `staticstr` will create a new `str` instance.
 
 ### `staticasciistr`
 
@@ -84,4 +97,6 @@ This type behaves identically to `staticstr` with the exception that it extends 
 
 ### `funcctx`
 
-This data type is never exposed to the developer and is created at compile time. It can only be created by generated code. This type is used to store variables accessed lexically from nested scopes.
+This data type is never exposed to the developer and is created at compile time. It can only be created by generated code. This type is used to store variables accessed lexically from nested scopes. The compiler will create this type at the start of a function whose variables are accessed lexically and store those variables within the object. All references to those variables will be transformed to member lookups on the `funcctx` object.
+
+Each type trait on the `funcctx` corresponds with a single referenced variable.
