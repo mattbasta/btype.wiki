@@ -1,31 +1,44 @@
-## `int`
+## Primitives
+
+### `int`
 
 An `int` represents a signed 32-bit integer.
 
-## `bool`
+### `bool`
 
 A `bool` represents a single bit, and is generally stored as a single byte. Classes containing multiple `bool`s may collapse those bytes.
 
-## `float`
+### `float`
 
 A `float` represents a 64-bit floating-point number.
 
-## `str`
+## Composite Types
 
-A `str` represents a fixed-size array of integers. Strings do not include encoding information or state. It is stored in the following form:
+### `array`
 
-- 4 bytes: string length
-- N*4 bytes: string data, where N is the length of the string.
+An `array` is a fixed-length, homogeneous sequence of data. The type of content that is stored in the array is represented by the first type trait (`trait[0]`). It is represented in the following form:
 
-A string requires `(N + 1) * 4` bytes to represent its contents.
+- `uint`: A 32-bit unsigned integer to store the length of the array
+- Contents: Each element (or in the case of composite/complex types, a reference to each element) is stored in sequence. The storage cost is `N * sizeof(traits[0])`.
 
-### `asciistr`
+An `array` is expressed in the following form:
 
-This type extends `str`. Unlike `str`, `asciistr` stores each byte as an 8-bit unsigned integer rather than a 32-bit unsigned integer. This is useful for storing plain ascii data or data that has been encoded with, for instance, UTF-8. Decoding `asciistr` will always yield a `str`. `asciistr` cannot be encoded (since it is already ASCII).
+```btype
+array<contentType>
+```
+### `str`
 
-## `func`
+A `str` is an extension of `array` where the type of the data is fixed as `uint`. No traits are accepted for a `str`.
 
-A `func` represents a piece of executable code. It is a complex data type, having the following structure:
+#### `asciistr`
+
+This type extends `str`. Unlike `str`, `asciistr` stores each character as a `byte` rather than a `uint`.
+
+This type exists purely for performance and optimization purposes. This is useful for storing encoded or plain ASCII data. Decoding `asciistr` will always yield a `str`. `asciistr` cannot be encoded (since it is already ASCII).
+
+### `func`
+
+A `func` represents a piece of executable code. It has the following structure:
 
 - 4 bytes: Unique ID that corresponds with the executable function (function table index)
 - 4 bytes: Pointer to `funcctx` object, or `null`
@@ -46,6 +59,18 @@ Because every function that is accessed as an object is passed a context, a cont
 ## Private Types
 
 A number of private types are included in BType that allow the language to perform well while still offering a broad feature set.
+
+### `byte`
+
+A `byte` is an internal type used to optimize memory use. It is represented as an unsigned 8-bit integer.
+
+This type is used as the storage medium for `asciistr`.
+
+### `uint`
+
+A `uint` is an internal type used to optimize memory use. It is represented as an unsigned 32-bit integer.
+
+This type is used as the storage medium for `str`, as well as for storing length information for arrays.
 
 ### `staticstr`
 
