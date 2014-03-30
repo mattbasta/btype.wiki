@@ -51,6 +51,12 @@ A `func` is expressed in the following form:
 func<retType, param1Type, param2Type>
 ```
 
+A `func` with a void return type is expressed in the following form:
+
+```btype
+func<null, param1Type, param2Type>
+```
+
 The `func` type has a number of uses:
 
 - **Ensuring type safety when executing first class functions.** Functions may only be called with a parameter list and return type that corresponds with the function.
