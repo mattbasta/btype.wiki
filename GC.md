@@ -12,7 +12,6 @@ Both of these approaches are used for complex objects. The type of finalizer tha
 A dereferencing finalizer is used for any object which could possibly have an indirect reference to itself. Consider the following case:
 
 ```btype
-
 class Foo {
     Bar:step1;
     func new() {}
@@ -22,7 +21,6 @@ class Bar {
     Foo:step2;
     func new() {}
 }
-
 ```
 
 In the above example, `Foo` can indirectly reference itself by holding a reference to a `Bar` object that references it. As such, a `Foo` with only a reference to a `Bar` with a reference pointing back will never achieve a reference count of 0 and be collected.
