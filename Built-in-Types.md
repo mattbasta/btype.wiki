@@ -106,3 +106,13 @@ This type behaves identically to `staticstr` with the exception that it extends 
 This data type is never exposed to the developer and is created at compile time. It can only be created by generated code. This type is used to store variables accessed lexically from nested scopes. The compiler will create this type at the start of a function whose variables are accessed lexically and store those variables within the object. All references to those variables will be transformed to member lookups on the `funcctx` object.
 
 Each type trait on the `funcctx` corresponds with a single referenced variable.
+
+## Virtual Types
+
+A virtual type is a type that is added for completeness but doesn't represent an actual object in memory.
+
+### `module`
+
+The `module` type represents the type of variable that is declared through an `import` statement. When an `import` statement exists, the internal representation of the current context binds the variable name that was imported (and potentially aliased) to a virtual object of type `module`. When the contents of a module are referenced, the target is linked directly. The final generated code will not contain any structures resembling or representing the module interface.
+
+`module` variables currently cannot be created through any means other than importing them. `module`s do not have any traits, and consequently, they cannot be written to (only read from) as they are unique.
