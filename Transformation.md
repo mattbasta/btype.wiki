@@ -8,14 +8,14 @@ There are three types of operations, depending on the classification of function
 
 1. **Side Effect-Free**: The function is upliftable to the global scope with no
    changes to its behavior. This may be done for any function which does not
-   access any lexical scope.
+   access any lexical scope and is not used as a first-class function.
 
    This is the simplest of the changes. Simply uplifting the function should
    work as expected.
 
 2. **Lexically Scoped, Internally Side Effect-Free**: The function accesses lexical
-   scope but it only reads those values. The function does not escape its
-   parent scope's context.
+   scope but it only reads those values. The function should not be referenced as
+   a first-class function.
 
    This is less simple than side effect-free functions. The function must be
    modified to accept lexically scoped variables as parameters and all function
