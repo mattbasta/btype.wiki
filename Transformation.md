@@ -127,3 +127,29 @@ memory allocation. Rather than implementing low-level calls, code is generated
 that creates the context objects and performs memory management in the
 application space. This allows the implementation to be more tightly integrated
 with the compiler, enabling optimizations.
+
+
+## First Class Functions
+
+A first class function is any function that is referenced by a `Symbol` node in any situation other than as the callee of a `Call` node. In every case, referencing a function in a first class manner triggers the third technique above. This is done because complex logic may be performed on the function, which may require the function to be referenced by ID rather than by direct reference. Because of this, a `func` type object needs to be created and maintained (even if there is no associated `funcctx`). For example, the following situation may exist:
+
+```btype
+func int:foo() {
+    return 1;
+}
+func int:bar() {
+    return 2;
+}
+
+func func<int>:getModifier(bool:areYouFeelingLucky) {
+    if (areYouFeelingLucky) {
+        return foo;
+    } else {
+        return bar;
+    }
+}
+
+int:x = getModifier(true)();
+```
+
+While static analysis could be used to theoretically evaluate the above example, assume that the value passed to `areYouFeelingLucky` is created as the result of a foreign side effect. In order to return a function, a unique identifier encapsulated in an object on the heap needs to be passed. That object must be compatible with other (potentially non-side-effect-free) functions, and that means it needs to have all first-class function references encapsulated in the same way.
