@@ -122,6 +122,13 @@ There are three types of operations, depending on the classification of function
    should indeed be added to the context object shape and immediately
    initialized as such.
 
+In addition to the above rules, all exported functions (except those exported
+to user space) are considered class 3. This is because the compiler has no
+knowledge of whether those functions will be used in a first-class way. This
+means that all static calls (i.e.: calls which do not treat the callee in a
+first-class way) to imported functions must always pass a null context
+parameter.
+
 Performing the transformations for case #3 above requires the use of dynamic
 memory allocation. Rather than implementing low-level calls, code is generated
 that creates the context objects and performs memory management in the
