@@ -2,7 +2,7 @@
 
 ### `int`
 
-An `int` represents a signed 32-bit integer.
+An `int` represents a signed 32-bit integer. `-0` is not considered a valid integer value.
 
 ### `bool`
 
@@ -11,6 +11,22 @@ A `bool` represents a single bit, and is generally stored as a single byte. Clas
 ### `float`
 
 A `float` represents a 64-bit floating-point number.
+
+
+### Casting Primitives
+
+This section does not discuss the syntax of casting primitives, only the behavior involved:
+
+- `int` to `float`: The value will be converted to the nearest possible floating point number.
+- `int` to `bool`: The `bool` will be `true` in all cases except when the value is exactly equal to zero.
+- `float` to `bool`: The `bool` will be `true` in all cases except when the value is a representation of zero.
+- `float` to `int`
+  - `NaN` casts to `0`
+  - Infinity and negative infinity cast to `0`
+  - `0.0` and `-0.0` both cast to `0`
+- `bool` to `int`: `true` casts to `1`, while `false` casts to `0`
+- `bool` to `float`: `true` casts to `1.0`, while `false` casts to `0.0`
+
 
 ## Composite Types
 
