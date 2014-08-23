@@ -27,6 +27,16 @@ This section does not discuss the syntax of casting primitives, only the behavio
 - `bool` to `int`: `true` casts to `1`, while `false` casts to `0`
 - `bool` to `float`: `true` casts to `1.0`, while `false` casts to `0.0`
 
+Private casts:
+- `byte` to `int`: The value of the `byte` will be converted directly to its representation as an `int`.
+- `byte` to `float`: The value of the `byte` will be converted directly to the nearest possible floating point number.
+- `byte` to `bool`: The `bool` will be `true` in all cases except where the value is `0`.
+- `uint` to `int`: This is currently not allowed, though it may be in the future.
+- `uint` to `float`: The value of the `uint` will be converted directly to the nearest floating point number.
+- `uint` to `bool`: The `bool` will be `true` in all cases except where the value is `0`.
+- `uint` to `byte`: This is currently not allowed.
+- `byte` to `uint`: The value of the `byte` will be converted directly to its representation as a `uint`.
+
 
 ## Composite Types
 
