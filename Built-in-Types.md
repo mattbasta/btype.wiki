@@ -142,3 +142,43 @@ A virtual type is a type that is added for completeness but doesn't represent an
 The `module` type represents the type of variable that is declared through an `import` statement. When an `import` statement exists, the internal representation of the current context binds the variable name that was imported (and potentially aliased) to a virtual object of type `module`. When the contents of a module are referenced, the target is linked directly. The final generated code will not contain any structures resembling or representing the module interface.
 
 `module` variables currently cannot be created through any means other than importing them. `module`s do not have any traits, and consequently, they cannot be written to (only read from) as they are unique.
+
+
+### `foreign`
+
+A foreign type is a representation of a function that does not existing with BType code. There are three associated virtual types. All three report as `foreign`, but have distinct purposes.
+
+
+#### `stdlib`
+
+The `stdlib` type is used to reference groups of related functions within a single standard library module outside BType code. At the time of writing, there is only one: `Math` exposed by the `foreign` special module.
+
+In JavaScript and asm.js, these compile to `stdlib.StdlibTypeName`. Attempting to use this type in any context other than the base of a member expression will result in a type validation error.
+
+Functions within a standard library are defined explicitly in the `foreign` module with a set of stubs. These enable type checking on the functions, as the type signature of these functions is known in advance.
+
+#### `foreign`
+
+The `foreign` type is used to reference a single external function within the global foreign namespace outside BType code. This type cannot be used directly; instead, it must be used in conjunction with the foreign curry types.
+
+In JavaScript and asm.js, these compile to `foreign.ForeignName`. Attempting to use this type directly will always result in a validation error except in the case where it is the base of a member expression that is of the foreign curry type.
+
+Foreign typed references are returned by accessing a member of `foreign.external` where the name of the member is the name of the foreign function.
+
+
+#### `foreign_curry`
+
+The `foreign_curry` type is defined as a means of typing foreign functions implicitly rather than explicitly. That is, there need not be a formal function definition in order to provide types.
+
+A `foreign_curry` typed function reference is returned when accessing the member of a `foreign` typed reference. The name of the member relates to the type in the corresponding position in the function's traits. That is, a function that would be represented by `func<int, float, bool>` would be accessed as `foreign.external.Foo.int.float.bool`. For example:
+
+```btype
+import foreign;
+
+func float:getHypot(int:x, int:y) {
+    return foreign.external.Hypot.float.int.int
+}
+export getHypot;
+```
+
+Because `null` is a keyword in BType, void functions (normally represented with `null` as the first type trait) use `_null` as the return type: `foreign.external.Foo._null`. `_null` is not permitted in any other position.
