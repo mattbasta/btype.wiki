@@ -5,7 +5,11 @@ A project similar to BType is [LLJS](https://github.com/mbebenita/LLJS). LLJS "i
 
 BType is designed to be used as a high-level language like JavaScript or Go. LLJS is designed to meet parity with C. Most features associated with LLJS are purely designed for parity and performance purposes and do not seek to improve developer productivity.
 
-BType is foremost a language intended to enable efficient development of software with the constraint that all cost must be compilable to a low-level target.
+BType is foremost a language intended to enable efficient development of software with the constraint that all cost must be compilable to a low-level target. This means that it exposes features like:
+
+- Basic type inference
+- First-class functions
+- Lexical scope
 
 
 ## Compile Target
@@ -18,6 +22,8 @@ LLJS compiles to JavaScript, not asm.js. BType allows you to compile to both. Un
 - Allocating objects on the heap is not supported (at the time of writing). LLJS's memory management functions are not asm.js-compliant by default.
 
 None of these caveats exist in BType.
+
+BType is also capable of generating code in other compile targets. See the [Compile Targets](Compile-Targets) page for more information.
 
 
 ## Memory Management
