@@ -125,3 +125,5 @@ x.setValue = func(Foo:self, int:x) {
 x.setValue(10); # Partial function application still occurs
 # x.value == 12
 ```
+
+By only allowing the mutation of "methods" as members, a polymorphism implementation is greatly simplified. Memory usage of objects is also greatly reduced by default.
