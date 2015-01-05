@@ -127,3 +127,38 @@ x.setValue(10); # Partial function application still occurs
 ```
 
 By only allowing the mutation of "methods" as members, a polymorphism implementation is greatly simplified. Memory usage of objects is also greatly reduced by default.
+
+
+## `self` Reference
+
+Many other languages provide a `this` pointer to methods. In BType, an implicit `self` parameter is made available to methods and the object constructor:
+
+```btype
+object Foo {
+    int:x;
+    new() {
+        self.x = 123;
+    }
+    int:getX() {
+        return self.x;
+    }
+}
+```
+
+There is nothing special about the `self` parameter, it simply holds a reference to the accessed object instance.
+
+If you would like to change the name of the `self` parameter for any reason, you can use the following syntax:
+
+```btype
+object Foo {
+    int:x;
+    new([Foo:this]) {
+        this.x = 123;
+    }
+    int:getX([Foo:that], bool:somethingElse) {
+        return that.x;
+    }
+}
+```
+
+The type of the parameter that's defined must be the same as the object that the method is defined on.
