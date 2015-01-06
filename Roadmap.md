@@ -16,3 +16,6 @@
     + [ ] JS
     + [ ] Asm.js
     + [ ] LLVM IR
+- [ ] Decorators
+- [ ] Augmented assignment
+- [ ] Lambda functions
