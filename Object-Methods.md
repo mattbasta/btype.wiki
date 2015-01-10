@@ -8,7 +8,7 @@ object foo {
 }
 
 var x = new foo();
-x.myMethod = func<null>() {}; // type error
+x.myMethod = func() {}; // type error
 
 var y = new foo();
 x.myMethod = y.myMethod; // type error
@@ -145,7 +145,7 @@ object Foo {
 }
 ```
 
-There is nothing special about the `self` parameter, it simply holds a reference to the accessed object instance.
+There is nothing special about the `self` parameter, it simply holds a reference to the accessed object instance. The semantics are similar to that of a `self` parameter [in Python](https://docs.python.org/2/tutorial/classes.html#method-objects).
 
 If you would like to change the name of the `self` parameter for any reason, you can use the following syntax:
 
