@@ -12,8 +12,25 @@ Tuple literals cannot contain `null` as a direct value, because `null` is [typed
 var foo = {1, null as MyObject};
 ```
 
+Tuples may contain one optional trailing comma within the curly braces.
+
 ## Purpose
 
 Tuples are meant to function as a lightweight means of passing related values and objects around within an application. For example, a function can use a tuple to return multiple values.
 
 Tuples are NOT intended to be used as a data structure for organizing information. That is, you should not use tuples in lieu of arrays, slices, or maps.
+
+
+## Type Signature
+
+Tuples list each of their elements' types as traits:
+
+```btype
+tuple<bool, str, func<int>> myTuple = {
+    true,
+    "tuple element",
+    func<int>() {
+        return 123;
+    },
+};
+```
