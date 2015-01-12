@@ -15,6 +15,8 @@ Never add whitespace before traits (`func<null>`).
 
 All commas should be followed by exactly one space (`foo(x, y, z)`). The exception to this rule is for sequences that span multiple lines. In this case, each element of a sequence should be on its own line with the comma at the end of the line.
 
+Files should end with exactly one line break.
+
 
 ## Curly Braces
 
@@ -38,6 +40,31 @@ Comments that explain "what" should prefer full sentences with a period, but may
 ```btype
 #@ TODO(basta): This is a special TODO comment that
 #@ spans multiple lines.
+```
+
+There should be one space after the `@` symbol. After trimming the `#@ ` from a special comment, any leading whitespace that remains is considered part of the comment. If there is no leading whitespace, the contents of the special comment will treat the line break as a space (`that spans` rather than `that\nspans`, in the example above). A line within a special comment containing only `#@` with no trailing space is considered a paragraph break in the comment (two line breaks).
+
+```btype
+#@ TODO(basta): This is a special comment.
+#@
+#@ It spans
+#@ multiple lines.
+#@
+#@     This is indented.
+#@
+#@ This is a new paragraph.
+```
+
+becomes
+
+```md
+TODO(basta): This is a special comment.
+
+It spans multiple lines.
+
+    This is indented.
+
+This is a new paragraph.
 ```
 
 Tools should expect special comments to use this format. Types of comments that tools should recognize are:
