@@ -29,6 +29,25 @@ Comments on the same line as code should be prefixed with two spaces:
 foo();  # Two spaces go before a comment.
 ```
 
+Comments that explain "why" should be full sentences and end with a period.
+
+Comments that explain "what" should prefer full sentences with a period, but may be sentence fragments with no punctuation.
+
+"TODO" comments (or otherwise) should be written as `#@ TODO(name): Todo comment here`. The `@` denotes a special one-off comment. If the comment spans multiple lines, it should be written as follows:
+
+```btype
+#@ TODO(basta): This is a special TODO comment that
+#@ spans multiple lines.
+```
+
+Tools should expect special comments to use this format. Types of comments that tools should recognize are:
+
+- `TODO`: indicates unimplemented concepts or incomplete code that needs revisiting.
+- `NOTE`: indicates special considerations
+- `FIXME`: indicates a bug
+- `OPT`: indicates an optimization or request for optimization
+- `BUG`: indicates a bug. The body of the comment should contain a ticket number or URL to the reported issue. `#@ BUG(basta): Workaround for a bug in Firefox (http://bugzil.la/35168)`
+
 
 ## Variables
 
@@ -52,7 +71,7 @@ int:b = bar('b');
 int:c = bar('c');
 ```
 
-
+Variables whose values should never be modified should use the `const` keyword.
 
 
 ## Symbols
