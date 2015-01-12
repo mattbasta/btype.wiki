@@ -28,3 +28,33 @@ Comments on the same line as code should be prefixed with two spaces:
 ```btype
 foo();  # Two spaces go before a comment.
 ```
+
+
+## Variables
+
+Declarations should prefer the `var x` syntax. Typed declarations should be used to minimize confusion and help explain a piece of code.
+
+```btype
+var x = foo('x');
+var y = foo('y');
+var z = foo('z');
+var a = bar('a');
+var b = bar('b');
+var c = bar('c');
+
+# vs
+
+float:x = foo('x');
+float:y = foo('y');
+float:z = foo('z');
+int:a = bar('a');
+int:b = bar('b');
+int:c = bar('c');
+```
+
+
+
+
+## Symbols
+
+Symbols (names) should always be written in camelCase, except for class names which should be written in PascalCase.
