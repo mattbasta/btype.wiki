@@ -15,10 +15,12 @@ The following is a complete list of precedences:
 3. **Logical Or - `or`**
 4. **Logical And - `and`**
 5. **Equality Binop - `==`, `!=`**
-6. **Relational Binop - `<`, `>`, `<=`, ...**
-7. **Addition and Subtraction - `+`, `-`**
-8. **Multiplication and Division - `*`, `/`, `%`**
-9. **Members and Function Calls**
+6. **Relational Binop - `<`, `>`, `<=`, `>=`**
+7. **Bitwise Operators - `&`, `|`, `^`**
+8. **Bitshift Operators - `<<`, `>>`**
+9. **Addition and Subtraction - `+`, `-`**
+10. **Multiplication and Division - `*`, `/`, `%`**
+11. **Members and Function Calls**
 
 
 Some notes:
