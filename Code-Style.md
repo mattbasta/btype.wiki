@@ -104,3 +104,5 @@ Variables whose values should never be modified should use the `const` keyword.
 ## Symbols
 
 Symbols (names) should always be written in camelCase, except for class names which should be written in PascalCase.
+
+Always compare variables to values rather than the other way around. That is, `x > 4` is preferred to `4 < x`.
