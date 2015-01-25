@@ -12,10 +12,13 @@ A `bool` represents a single bit, and is generally stored as a single byte. Clas
 
 A `float` represents a 64-bit floating-point number.
 
+### `sfloat`
+
+An `sfloat` has the exact semantics of `float`, except it represents a 32-bit floating point number.
 
 ### Casting Primitives
 
-This section does not discuss the syntax of casting primitives, only the behavior involved:
+This section does not discuss the syntax of casting primitives, only the behavior involved. In each example, `float` can be substituted with `float`.
 
 - `int` to `float`: The value will be converted to the nearest possible floating point number.
 - `int` to `bool`: The `bool` will be `true` in all cases except when the value is exactly equal to zero.
