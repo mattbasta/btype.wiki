@@ -13,6 +13,8 @@ Never add whitespace before the opening `(` in a function call.
 
 Never add whitespace before traits (`func<null>`).
 
+Add exactly one space after the opening colon in a tuple literal: `[: foo, bar]`
+
 All commas should be followed by exactly one space (`foo(x, y, z)`). The exception to this rule is for sequences that span multiple lines. In this case, each element of a sequence should be on its own line with the comma at the end of the line.
 
 Files should end with exactly one line break.
