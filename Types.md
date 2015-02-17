@@ -17,9 +17,9 @@ Primitives can only be extended by the compiler (for now). Methods cannot be add
 
 An `array` is a fixed-length block of memory used to contain zero or more instances of or references to objects of another type. For instance, an array may have a length of four and contain four `float`s.
 
-Arrays are the basic building block for strings and their derivative types. The contents of the array is determined by the type that it will contain. An array containing primitives will store the primitives as its elements, meaning the size of the array in bytes is `N*M+sizeof(uint)` where `N` is the number of elements, `M` is the number of bytes required to represent one of the primitive values that the array will contain and `sizeof(uint)` is the number of bytes required to represent a private `uint` value. For all other types, a reference to the object will be stored in the array, meaning the size of the array in bytes is `N*sizeof(pointer)+sizeof(uint)` where `sizeof(pointer)` is the size of the pointer type used in the BType implementation (in many cases, this may be a `uint`).
+Arrays are the basic building block for strings and their derivative types. The contents of the array is determined by the type that it will contain. An array containing primitives will store the primitives as its elements, meaning the size of the array in bytes is `N*M+sizeof(uint)*2` where `N` is the number of elements, `M` is the number of bytes required to represent one of the primitive values that the array will contain and `sizeof(uint)` is the number of bytes required to represent a private `uint` value. For all other types, a reference to the object will be stored in the array, meaning the size of the array in bytes is `N*sizeof(pointer)+sizeof(uint)*2` where `sizeof(pointer)` is the size of the pointer type used in the BType implementation (in many cases, this may be a `uint`).
 
-When instantiating an array, a length and a type MUST be provided.
+When instantiating an array, a length and a type attribute MUST be provided.
 
 
 ## Structs
