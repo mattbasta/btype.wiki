@@ -45,10 +45,10 @@ Private casts:
 
 ### `array`
 
-An `array` is a fixed-length, homogeneous sequence of data. The type of content that is stored in the array is represented by the first type trait (`trait[0]`). It is represented in the following form:
+An `array` is a fixed-length, homogeneous sequence of data. The type of content that is stored in the array is represented by the first type attribute (`attributes[0]`). It is represented in the following form:
 
 - `uint`: A 32-bit unsigned integer to store the length of the array
-- Contents: Each element (or in the case of composite/complex types, a reference to each element) is stored in sequence. The storage cost is `N * sizeof(traits[0])`.
+- Contents: Each element (or in the case of composite/complex types, a reference to each element) is stored in sequence. The storage cost is `N * sizeof(attributes[0])`.
 
 An `array` is expressed in the following form:
 
@@ -57,7 +57,7 @@ array<contentType>
 ```
 ### `str`
 
-A `str` is an extension of `array` where the type of the data is fixed as `uint`. No traits are accepted for a `str`.
+A `str` is an extension of `array` where the type of the data is fixed as `uint`. No attributes are accepted for a `str`.
 
 All methods on this type return a new `str` instance. The type is immutable: modifying it in any way will return a new instance.
 
@@ -134,7 +134,7 @@ This type behaves identically to `staticstr` with the exception that it extends 
 
 This data type is never exposed to the developer and is created at compile time. It can only be created by generated code. This type is used to store variables accessed lexically from nested scopes. The compiler will create this type at the start of a function whose variables are accessed lexically and store those variables within the object. All references to those variables will be transformed to member lookups on the `funcctx` object.
 
-Each type trait on the `funcctx` corresponds with a single referenced variable.
+Each type attribute on the `funcctx` corresponds with a single referenced variable.
 
 ## Virtual Types
 
@@ -144,7 +144,7 @@ A virtual type is a type that is added for completeness but doesn't represent an
 
 The `module` type represents the type of variable that is declared through an `import` statement. When an `import` statement exists, the internal representation of the current context binds the variable name that was imported (and potentially aliased) to a virtual object of type `module`. When the contents of a module are referenced, the target is linked directly. The final generated code will not contain any structures resembling or representing the module interface.
 
-`module` variables currently cannot be created through any means other than importing them. `module`s do not have any traits, and consequently, they cannot be written to (only read from) as they are unique.
+`module` variables currently cannot be created through any means other than importing them. `module`s do not have any attributes, and consequently, they cannot be written to (only read from) as they are unique.
 
 
 ### `foreign`
@@ -173,7 +173,7 @@ Foreign typed references are returned by accessing a member of `foreign.external
 
 The `foreign_curry` type is defined as a means of typing foreign functions implicitly rather than explicitly. That is, there need not be a formal function definition in order to provide types.
 
-A `foreign_curry` typed function reference is returned when accessing the member of a `foreign` typed reference. The name of the member relates to the type in the corresponding position in the function's traits. That is, a function that would be represented by `func<int, float, bool>` would be accessed as `foreign.external.Foo.int.float.bool`. For example:
+A `foreign_curry` typed function reference is returned when accessing the member of a `foreign` typed reference. The name of the member relates to the type in the corresponding position in the function's attributes. That is, a function that would be represented by `func<int, float, bool>` would be accessed as `foreign.external.Foo.int.float.bool`. For example:
 
 ```btype
 import foreign;
@@ -184,4 +184,4 @@ func float:getHypot(int:x, int:y) {
 export getHypot;
 ```
 
-Because `null` is a keyword in BType, void functions (normally represented with `null` as the first type trait) use `_null` as the return type: `foreign.external.Foo._null`. `_null` is not permitted in any other position.
+Because `null` is a keyword in BType, void functions (normally represented with `null` as the first type attribute) use `_null` as the return type: `foreign.external.Foo._null`. `_null` is not permitted in any other position.
