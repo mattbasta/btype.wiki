@@ -5,7 +5,7 @@
         + [ ] Static ASCII Strings
     + [ ] Custom objects
         + [x] Methods
-        + [x] Boolean compaction
+        + [ ] Boolean compaction
         + [ ] Inheritance
     + [ ] Type aliases
 - Export wrapping
