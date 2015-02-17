@@ -11,7 +11,7 @@ Never add whitespace before a semicolon.
 
 Never add whitespace before the opening `(` in a function call.
 
-Never add whitespace before traits (`func<null>`).
+Never add whitespace before type attributes (`func<null>`).
 
 Add exactly one space after the opening colon in a tuple literal: `[: foo, bar]`
 
