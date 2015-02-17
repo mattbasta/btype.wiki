@@ -29,7 +29,7 @@ Floating point numbers are expressed as an optional `-` followed by a series of 
 [a-zA-Z]\w+\<{type}(,\s*{type})*\>
 ```
 
-Types which are abstract and can accept multiple sub-types (or "traits") are represented as an identifier followed immediately by a `<`, a comma delimited string of complex types, and a `>`.
+Types which are abstract and can accept multiple sub-types (or "attributes") are represented as an identifier followed immediately by a `<`, a comma delimited string of complex types, and a `>`.
 
 ## Statements
 
