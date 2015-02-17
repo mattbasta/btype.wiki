@@ -4,7 +4,7 @@ For each object, the shape is determined by a number of factors. Each object reo
 
 - `int`: "i1"
 - `float`: "f1"
-- `bool`: `b1`
+- `bool`: "b1"
 - `int`: "i2"
 
 `int`s require four bytes, `float`s require eight bytes, and `bool`s require one byte. Because each member must be addressable by a pointer value that must divide evenly by the size of the sub-type, space is wasted between some of the members:
