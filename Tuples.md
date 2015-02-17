@@ -3,13 +3,13 @@ Tuples are objects that live on the heap. They can have up to 255 elements of mi
 A tuple is created using the tuple literal syntax:
 
 ```btype
-var foo = {1, "foo", false};
+var foo = [: 1, "foo", false];
 ```
 
 Tuple literals cannot contain `null` as a direct value, because `null` is [typed in BType](Null). Instead, `null` can be cast to a type:
 
 ```btype
-var foo = {1, null as MyObject};
+var foo = [: 1, null as MyObject];
 ```
 
 Tuples may contain one optional trailing comma within the curly braces.
@@ -23,7 +23,7 @@ Tuples are NOT intended to be used as a data structure for organizing informatio
 
 ## Type Signature
 
-Tuples list each of their elements' types as traits:
+Tuples list each of their elements' types as attributes:
 
 ```btype
 tuple<bool, str, func<int>> myTuple = {
