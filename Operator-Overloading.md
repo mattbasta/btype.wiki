@@ -71,9 +71,6 @@ In the future, operator overloading will support unary operators and other types
 operator (MyCustomType:me[int:x]) int {
     return me.get(x);
 }
-operator (-MyCustomType:me) MyCustomType {
-    return me.negate(x);
-}
 operator (~MyCustomType:me) int {
     return me.complement(x);
 }
