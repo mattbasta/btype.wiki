@@ -19,6 +19,8 @@ When a generic type is introduced into a code path, its type is unknown at the p
 
 When the compiler is translating the code to the target, any code path with generic types will be reproduced once for each possible combination of types. In each version, the `switchtype` statement will be evaluated to match the provided types. Only matching `cases` will be present in the output.
 
+In the initial implementation, each `case` *must* end with either a `break`, `continue` (if the `switchtype` statement is within a loop), or `return` statement.
+
 
 ## Constraints
 
