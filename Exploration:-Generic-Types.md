@@ -20,24 +20,24 @@ This approach will be abandoned and instead performed in reverse. That is, the d
 
 ## Syntax
 
-The keyword `var` will be used to define variable types within an object declaration. It will be immediately followed by an identifier and a semicolon.
+The keyword `with` will be used to define variable types within an object declaration. It will be immediately followed by an identifier and a semicolon.
 
 ```btype
 object Foo {
-    var X;
-    var Y;
+    with X;
+    with Y;
     # ...
     bool bar;
 }
 ```
 
-These *must* come before any other items within an object declaration. The identifier used is bound to the normal restrictions on BType identifiers, but it is suggested that these identifiers start with a capital letter.
+These *must* come before any other items within an object declaration. Attributes may not be declared more than once. The identifier used is bound to the normal restrictions on BType identifiers, but it is suggested that these identifiers start with a capital letter.
 
 These identifiers can then be used in any place within that object where a type would otherwise be used.
 
 ```btype
 object Foo {
-    var X;
+    with X;
     array<X> content;
     X first;
 
