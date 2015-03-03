@@ -1,4 +1,4 @@
-To reduce the complexity of the BType syntax, a series of changes are proposed:
+The proposal in this document is **merged**.
 
 ## Eliminate parentheses on control flow
 
