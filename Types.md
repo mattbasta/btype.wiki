@@ -2,11 +2,12 @@ There are three basic categories for types in BType. `array`, `struct`, and prim
 
 ## Primitives
 
-A primitive is any value that can be represented as a single numeric constant. There are three public primitives in BType:
+A primitive is any value that can be represented as a single numeric constant. There are four public primitives in BType:
 
 - **int**: Signed 32-bit integer
 - **bool**: Boolean value represented by a single byte
 - **float**: 64-bit floating point number
+- **sfloat**: 32-bit floating point number
 
 More information about primitives can be found in the [built-in types page](https://github.com/mattbasta/btype/wiki/Built-in-Types#primitives).
 
