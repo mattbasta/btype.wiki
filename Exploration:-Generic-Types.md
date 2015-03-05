@@ -1,3 +1,5 @@
+The proposal in this document is **merged**.
+
 Generics are an extremely valuable concept that allows a programmer to flexibly build higher-level constructs that are modular and reusable within an application. For example, it is undesirable to create an implementation of a linked list for every possible type of content that can be put into a linked list. Rather, it is better to have a single generic linked list implementation that can be safely reused with any type.
 
 
