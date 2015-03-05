@@ -25,6 +25,11 @@ Files should end with exactly one line break.
 Opening curly braces should be on the same line as the declaration that opens them ([BSD KNF style](http://en.wikipedia.org/wiki/Indent_style#BSD_KNF_style)).
 
 
+## Parentheses
+
+Developers are encouraged to use the fewest number of parentheses required. Use operator precedence to your advantage.
+
+
 ## Comments
 
 Comments on the same line as code should be prefixed with two spaces:
