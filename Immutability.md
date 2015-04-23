@@ -1,5 +1,24 @@
 More than a few data structures in BType are immutable. This page explains these philosophies.
 
+## `final` Members
+
+Within an object declaration, members may be defined as `final`. The `final` keyword has a singular purpose: it raises an exception at compile-time if the member it is defined for is modified outside of the constructor.
+
+```btype
+object Foo {
+    final int:bar;
+    new() {
+        self.bar = 123; # Just fine!
+    }
+    foo() {
+        self.bar = 456; # Compile error!
+    }
+}
+```
+
+Unlike other languages like Java, `final` is not defined as "write once". Instead, `final` is defined as "write only within the constructor". Assuming the constructor does not expose a reference to the object outside of itself, objects with only `final` members are essentially immutable. Further syntax for guaranteeing immutability may be made available in the future.
+
+
 ## Strings
 
 Any string is immutable. This includes the `str`, `asciistr`, `staticstr`, and `staticasciistr` types. There are a number of operations that you can perform on strings:
