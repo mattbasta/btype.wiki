@@ -63,6 +63,28 @@ operator (int:x + int:y) int {
 Irrelevant as to the motive of the above example, the code will never complete. That is because `x * y + 2` will be compiled into a call to `$foo(x * y, 2)` where `$foo` is the operator overload. Because `x * y` is an `int`, it will happily recursively call the operator overload definition.
 
 
+## Nullability Warning
+
+Because [null is typed](Null), it is possible for the left or right parameter passed to the operator overloading function to be null. Consider the following code:
+
+```btype
+object Foo {
+  int:x;
+}
+
+operator (Foo:left + Foo:right) int {
+    return left.x + right.x;
+}
+
+Foo:left = new Foo();
+Foo:right = null;
+
+debug.printint(left + right);
+```
+
+Be aware that `right` *will* contain `null`. It is the developer's responsibility to ensure that both the left and right expressions are valid before using them.
+
+
 ## Future
 
 In the future, operator overloading will support unary operators and other types of language constructs, such as subscripts. This is dependant on other language features landing, and as such, is not on any short-term roadmaps:
