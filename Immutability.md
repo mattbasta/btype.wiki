@@ -36,6 +36,11 @@ Other operations are available with the `strings` module. All functions in the `
 Tuple contents cannot be changed after the tuple has been initialized. This does not mean, however, that objects whose references are held by one or more tuples are immutable. That is, primitives within a tuple cannot be modified at all without creating a new tuple. A tuple containing an object, however, does not contain the object itself, just a reference to the object. The object's contents may change completely, but the tuple may not change its reference to a different object.
 
 
+## Functions
+
+Functions are somewhat immutable, though if they are closures, the values within the closure may be modified after the function is bound.
+
+
 ## Arrays
 
 Arrays are not immutable, though they are a fixed size. You cannot increase the size of an array after it has been initialized. If you wish to modify the size of an array, you should use a `slice` instead.
