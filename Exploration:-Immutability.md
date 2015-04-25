@@ -13,6 +13,7 @@ During type validation, immutability will be checked. The following rules will b
 - Immutability has no effect on primitives (`int`, `str`, etc.) or tuples, as they are already immutable by default. The type validator may ban the immutable keyword in association with these types.
 - Members of immutable types may not be the target of assignment.
 - Arrays may not be marked as immutable, since there is no way to create an array with data by default and their length is not known until runtime in many cases. Of course, arrays may contain immutable values.
+- Functions (closures) cannot be marked as immutable as part of this proposal, as this introduces non-obvious behavior. Since the closure is only used in an immutable way (the `imm` keyword is on the type rather than the declaration), the function would, for example, be able to read values lexically but not be able to write them. This is a can of worms that is avoided by banning immutable closures.
 - If an object is used as immutable, its constructor and all of its members must be marked as `final` (defined below).
 
 Immutable types are to be considered distinct from their mutable counterparts. That is, a value of type `imm Foo` cannot be assigned to a variable of type `Foo`.
@@ -73,9 +74,13 @@ func processFoo(Foo:bar) {}
 
 All members on the object must be marked as `final` in order for the object to be used immutably. If a method on the object is called, it must also be marked as `final`. Methods marked as `final` have similar behavior (cannot expose a reference to `self`, all method calls must be to final methods).
 
+Keep in mind that while `func` types are somewhat immutable (the function that they point at and the lexical binding cannot be changed), the contents of the lexical binding *may* change. That is, the bound function or another function originating from the same scope may mutate a variable in the lexical scope, causing the values within it to mutate. This will happen even if the closure is marked as `final`.
+
 
 ### Back-end Changes
 
 Immutable values will always be stack-allocated. Creating a new reference to an immutable value creates a copy.
 
 By stack-allocating all immutable objects, there can be large performance benefits. Garbage collection is never invoked, and memory can be freed immediately when an immutable object goes out of scope.
+
+Immutable objects allow the introduction of relatively safe parallelism in the future. Immutable objects can be passed safely between threads with no additional work needed.
