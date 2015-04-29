@@ -41,3 +41,4 @@ In the future, the following concepts are welcome for exploration:
 - Fallthrough support
 - Default case
 - Tuple syntax (e.g., `switchtype x, y {case int, str: foo(x, y);break;}`)
+- Support for interfaces, if interface support is added
