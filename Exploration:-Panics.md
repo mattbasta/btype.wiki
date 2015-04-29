@@ -3,55 +3,75 @@ In order to facilitate the handling of critical exceptions, this exploration int
 
 ## Proposal
 
+### `error` type
+
+A new built-in type `error` is introduced. It has a similar interface to the following (though it is not extensible as part of this proposal):
+
+```btype
+object error {
+    final str:message;
+    final int:line;
+    final int:column;
+    final str:sourceFuncName;
+    final str:sourceObjectName;
+}
+```
+
+
+### Raising panics
+
 The keywords `raise`, `catch`, and `finally` are introduced.
 
 `raise` can be used as a statement anywhere. It should be followed immediately by an expression that returns a string.
 
-`finally` and `catch` are used to define blocks within any scope that are used to handle panics. They should be followed immediately by an identifier (to define the panic's name), and subsequently by a block that defines handling code for the panic:
+`finally` and `catch` are used to define blocks within any scope that are used to handle panics. `catch` can be followed immediately by an identifier (to define the panic's name), and should subsequently be followed by a block that defines handling code for a panic. `finally` should be followed immediately by a block that defines code for cleaning up at the end of the execution of the function.
 
 ```btype
 func foo() {
     raise "oh no!";
 
     catch err {
-        debug.printstr(err); # Prints the panic
-        # do some cleanup
+        debug.printstr(err.message); # Prints the panic
+    }
+    finally {
+        cleanup();
+    }
+}
+func bar() {
+    raise "yolo";
+    catch {
+        # Omitting the identifier simply doesn't create a copy of the
+        # `error` object.
+        debug.printstr("something broke");
+    }
+    finally {
+        cleanup();
     }
 }
 ```
 
-There may be only one `finally` or `catch` block per scope. Variables defined inside the block are not available to the rest of the scope.
-
-When a panic is raised, the string that's provided is stored globally. The identifier used in each block simply provides a reference to the string.
+There may be only one `catch` block and one `finally` block per scope. Variables defined inside the block are not available to the rest of the scope. If `finally` is defined, it must be the last statement in the scope. If `catch` is defined, it must be the last statement, or the second to last statement if a `finally` statement is present.
 
 Using a `return` statement inside a block short-circuits the block. `return` statements must be bare.
 
-If a panic is raised, function calls made from these blocks to functions that define a `finally` or `catch` block are disallowed. This check is implemented at runtime.
+When a panic is raised, a copy of the string that's provided is inserted into the `message` field of a predefined global value of type `error`. The identifier used in each block simply provides a copy of this object (it is immutable).
 
-Blocks defined with `catch` will only execute when a panic is raised. Blocks defined with `finally` will always execute, regardless of whether a panic is raised or not.
+`catch` blocks will only execute when a panic is raised. `finally` blocks will always execute, regardless of whether a panic is raised or not.
 
 
 ```btype
 func foo() {
     var file = open('foo.txt');
     processFile(file);
-    finally err {
+    catch err {
+        debug.printstr(err.message);
+    }
+    finally {
         # This will always execute.
         file.close();
     }
 }
-func bar() {
-    var file = open('foo.txt');
-    processFile(file);
-    catch err {
-        # This will execute only if there's a panic, meaning the file
-        # may never be closed during normal execution! :(
-        file.close();
-    }
-}
 ```
-
-When a `finally` block executes when no panic has been raised, the identifier referencing the panic will be set to `null`.
 
 Besides during the panic-handling case, `finally` blocks will execute in any of the following conditions:
 
@@ -72,11 +92,66 @@ Operator overloading functions may not contain `catch` or `finally` statements a
 
 ### Nested Panics
 
-If a panic is raised while another panic is being handled, the old panic is discarded and the new panic takes precedence. If a panic is raised within a `finally` statement, the block will terminate immediately and proceed to what would otherwise be the next `finally` block.
+If a panic is raised while another panic is being handled, the old panic is discarded and the new panic takes precedence. If a panic is raised within a `catch` or `finally` statement, the block will terminate immediately and proceed to what would otherwise be the next `finally` block in a parent in the call stack.
+
+```btype
+func foo() {
+    debug.printstr('foo');
+    bar();
+    finally {
+        debug.printstr('foo finally');
+    }
+}
+func bar() {
+    debug.printstr('bar');
+    catch err {
+        debug.printstr('bar catch'); # Does not catch the panic from below
+    }
+    finally {
+        raise 'bar';
+        debug.printstr('bar finally'); # Never executes
+    }
+}
+
+foo();
+# Output:
+#  foo
+#  bar
+#  foo finally
+```
+
+```btype
+func parent() {
+    debug.printstr('parent');
+    foo();
+    catch {
+        debug.printstr('parent catch');
+    }
+}
+func foo() {
+    debug.printstr('foo');
+    raise 'foo';
+    catch {
+        debug.printstr('foo catch1');
+        bar();
+        debug.printstr('foo catch2');
+    }
+}
+func bar() {
+    debug.printstr('bar');
+    raise 'bar';
+}
+
+parent();
+# Output:
+#  parent
+#  foo
+#  foo catch1
+#  bar
+#  parent catch
+```
 
 
-## Unanswered Questions
+### Out of Memory Errors
 
-- Should line/column numbers be made available for the panic?
-- Where should OOM errors be stored? Should they be created preemptively?
-- 
+If an OOM occurs, the error object has been preemptively allocated at the start of the program's execution, so it should not cause issues.
