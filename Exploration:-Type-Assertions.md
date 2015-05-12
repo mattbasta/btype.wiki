@@ -6,32 +6,23 @@ A new `switchtype` keyword is introduced. A type assertion block is declared in 
 
 ```btype
 switchtype x {
-  case int:
+  case int {
     sum = sum + x;
-    break;
-  case float:
+  }
+  case float {
     sum = sum + math.floor(x);
-    break;
+  }
 }
 ```
 
-When a generic type is introduced into a code path, its type is unknown at the point of declaration. This is because the type is only defined when the parent object's shape or parent function's signature is used in another piece of code. At the point where the object's shape or function's signature is defined, type validation will occur. At this point, type validation will attempt to match the predefined type for each `case` statement. If none of the types for any `case` matches, the block is ignored. If a case does match, only that block will be validated.
+When a generic type is introduced into a code path, its type is unknown at the point of declaration. This is because the type is only defined when the parent object's shape or parent function's signature is used in another piece of code. At the point where the object's shape or function's signature is defined, type validation will occur. At this point, type validation will attempt to match the predefined type for each `case` statement. If none of the types for any `case` matches, the block is ignored. If a case does match, only that block will be validated. Only the matching `case` will be present in the output.
 
-When the compiler is translating the code to the target, any code path with generic types will be reproduced once for each possible combination of types. In each version, the `switchtype` statement will be evaluated to match the provided types. Only matching `cases` will be present in the output.
-
-### Fallthroughs
-
-Fallthroughs are disallowed as part of this proposal. In the initial implementation, each `case` *must* end with either a `break`, `continue` (if the `switchtype` statement is within a loop), or `return` statement.
+If multiple `case` blocks match the provided type, a compiler error will be raised. Similarly, if two or more `case` blocks have equivalent types, a compiler error will be raised.
 
 
 ### `default`
 
 This proposal does not provide a means of using a `default`.
-
-
-### Constraints
-
-- The compiler must already support generic types for the construct in which `switchtype` is used.
 
 
 ### Future Work
