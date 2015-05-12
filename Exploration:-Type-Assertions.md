@@ -15,6 +15,8 @@ switchtype x {
 }
 ```
 
+After a `switchtype` token, an expression is expected. This expression **does not execute**. Instead, the type inference system will use its type to determine which code to generate. The expression should be followed by a block containing `case` blocks. Each case block is composed of a `case` token followed by a type, followed by a block of code.
+
 When a generic type is introduced into a code path, its type is unknown at the point of declaration. This is because the type is only defined when the parent object's shape or parent function's signature is used in another piece of code. At the point where the object's shape or function's signature is defined, type validation will occur. At this point, type validation will attempt to match the predefined type for each `case` statement. If none of the types for any `case` matches, the block is ignored. If a case does match, only that block will be validated. Only the matching `case` will be present in the output.
 
 If multiple `case` blocks match the provided type, a compiler error will be raised. Similarly, if two or more `case` blocks have equivalent types, a compiler error will be raised.
