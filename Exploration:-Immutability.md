@@ -1,5 +1,13 @@
 BType has a number of immutable data types and structures (strings, tuples, etc.), and support for basic immutability on heap-allocated objects. This helps to substantially improve developers' ability to reason about certain application logic and provide guarantees about their code. However, all forms of immutability in BType at the time of writing do not affect the compiler's output and do not affect the behavior of the resulting application. That is, the compiler does not use immutability information to improve the application in any way other than to prevent developers from using a type incorrectly.
 
+**Update:** This functionality was partially implemented, but is now being removed. This is happening for a few reasons:
+
+- Object syntax
+ - Overloading the `final` keyword beyond the meaning that most developers are familiar with is confusing.
+ - Objects are only ever implicitly immutable. Accidentally adding a non-final member would break the immutability of the object. This is a poor model to adopt.
+- The `imm` syntax is confusing and limited.
+
+
 ## Proposal
 
 ### Visible Changes
