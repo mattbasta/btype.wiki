@@ -8,78 +8,109 @@ object Foo extends Bar {}
 
 When an object is extended, it takes on all of the members and methods of the ancestor. Members and methods in the child shadow their counterparts in the ancestor if they given the same name.
 
-The keyword "super" will be made available. It must be followed immediately by an opening paren `(`, an expression, and a closing paren `)`:
+The keyword "super" will be made available. In an object's constructor, `super()` can be used to call the parent constructor. If a parent class's constructor exists, this MUST be called in the constructor. In an object's method, `super` is a reference identical to the `self` parameter but with the parent class's type, allowing parent methods to be called with `super.foo()`.
+
+`super` is available lexically within closures or lambdas.
+
+Using `super` within a class without a parent will result in a compilation error.
+
+### Abstract Objects
+
+The `abstract` keyword will be added. This can be used instead of `object` to define an abstract object.
 
 ```btype
-# ...
-super(self).foo();
-# ...
+abstract Foo {
+    int:member;
+}
 ```
 
-The output of such an expression is the up-cast version of the passed object. That is:
+All of the semantics of a normal object are preserved:
+
+- Abstract objects may inherit other objects.
+- Abstract objects may be generic.
+- Abstract objects may have constructors `new() {}`.
+- etc.
+
+Abstract objects cannot, however, be created directly (i.e., with `new`).
 
 ```btype
-object Foo {
-    str:method() {
-        return "Foo";
-    }
+abstract Foo {}
+
+var x = new Foo();  # Compile error!
+```
+
+#### Abstract methods
+
+An abstract class may define abstract methods using the `abstract` keyword followed by the signature for a method definition. The signature must be followed by a semicolon.
+
+```btype
+abstract Foo {
+    abstract int:myMethod(int:param);
+}
+```
+
+Abstract methods **may not** be `private` or `final`.
+
+When a class is constructed, each abstract method must be defined with an identical method signature.
+
+```btype
+# Invalid:
+abstract Foo {
+    abstract int:method();
+}
+object Bar1 extends Foo {} # Missing `method`
+object Bar2 extends Foo {
+    float:method() {} # Wrong signature
 }
 
+# Valid:
+abstract Foo {
+    abstract int:method();
+}
 object Bar extends Foo {
-    str:method() {
-        return "Bar";
-    }
+    int:method() {}
 }
 
-var f = new Foo();
-var b = new Bar();
-f.method(); # "Foo"
-b.method(); # "Bar"
-super(b).method(); # "Foo"
-super(f).method(); # Compile error!
+# Valid:
+object Base {
+    int:method() {}
+}
+abstract Foo extends Base {
+    abstract int:method();
+}
+object Child extends Foo {} # Abstract method is satisfied by `Base`
+
+# Valid:
+abstract Parent<T> {
+    abstract T:method();
+}
+object Child<T> extends Parent<T> {
+    T:method() {}
+}
+object FixedChild extends Parent<int> {
+    int:method() {}
+}
+
 ```
-
-Using `super()` on an object that does not have a parent will fail at compile time.
-
-When calling `super()`, a new reference to the object will be created. It cannot, however, be down-cast back to the child object type. That is, you cannot write something like:
-
-```btype
-var b = new Bar();
-var b2 = super(b) as Bar; # nope
-```
-
-When calling `super()` on an immutable type, a copy of the original object will be made, excluding any members from the child type.
-
 
 ### Generics
 
-Generics are not implemented for inheritance. Objects that define generics will be banned from extension at compile time. Instead, the developer should include the parent object in the child:
-
 ```btype
-object Foo {
-    with X;
+object Foo<X> {
     X:member;
 }
 
 # Invalid:
 object Bar extends Foo {}
+object Bar<X> extends Foo {}
 
 # Valid:
-object Bar {
-    with X;
-    private final Foo<X>:parent;
-    final new() {
-        self.parent = new Foo();
-    }
-}
+object Bar<X> extends Foo<X> {}
 ```
 
-Of course, `(new Bar()).member` will be absent, requiring getters/setters or making `parent` non-private. Simplifying this is an exercise for a future proposal.
+### Typecasting/`as`
 
-
-### `as`
-
-The `as` keyword is not changed as part of this proposal.
+Any child object may be cast with `as` to its parent type. This creates a new reference to the object.
 
 
 ### Visibility
