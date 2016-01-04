@@ -101,7 +101,7 @@ var x = new Obj() as Interface;
 
 would compile into the following pseudo-code:
 
-```c
+```cpp
 struct Obj {}
 void Obj_method() {}
 
