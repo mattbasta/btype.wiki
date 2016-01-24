@@ -52,6 +52,17 @@ var y = x isnull;
 Because only nullable types may contain `null`, guards and GC checks may be removed from variables for non-nullable types. Additionally, runtime safety is improved, as null reference errors cannot occur with the default (non-nullable) types.
 
 
+### Arrays
+
+The array constructor provides no means of specifying a default value. Currently, the contents of an array containing non-primitives created with the array constructor is undefined. As such, it will be changed to throw a compile error for non-nullable types.
+
+```btype
+var x = new array<Foo>();  # Compile error
+var x = new array<Foo?>();  # Valid
+var x = new array<int>();  # Valid
+```
+
+
 ### Casting
 
 Because BType does not include implicit type casting, nullable types may not be used easily in certain scenarios. However, some implicit typecasting for nullable values will be added. Implicit casting will occur in the following circumstances:
@@ -63,6 +74,14 @@ Because BType does not include implicit type casting, nullable types may not be 
 When casting to the non-nullable version of a type, the value will be compared to `null`. If the value is equal to `null`, an exception will be raised.
 
 An exception to this rule will be made for equality testing. Nullable types may be compared to their non-nullable equivalent type. If the nullable side of the binop is `null`, no exception will be thrown. This is functionally equivalent to implicitly casting the non-nullable side to its nullable equivalent.
+
+Non-nullable types will always be implicitly cast to their nullable variants when used in those locations.
+
+```btype
+Foo:x = fooFactory();
+Foo?:y = null;
+y = x;  # Valid
+```
 
 
 ### Generics
