@@ -16,16 +16,15 @@ function $type() {
 
 ## Asm.js
 
-Referenced as `"asmjs"`. Most of the semantics of the vanilla JS compile target are shared with this one. There are a few major differences, though:
+The `asmjs` compile target attempts to generate asm.js-compliant code while maintaining the same semantics as the `js` compile target. The output can be much larger because of the syntax overhead involved with asm.js.
 
-- **Use of the heap:** An `ArrayBuffer` is used to store non-primitive types in memory.
-- **Type annotations:** Appropriate asm.js type annotations are added to the generated code.
-- **Function tables:** First-class functions use asm.js function tables.
+Though the code produced by `js` and `asmjs` is both JavaScript and can be used in essentially the same ways, the `asmjs` version will perform much better in certain cases. Code that performs large amounts of numeric operations will generally perform many times better under `asmjs` than under `js`.
 
 
-## Planned Targets
+## LLVM IR
 
-The following compile targets are planned for the future:
+Using the `llvmir` compile target will generate valid LLVM intermediate representation. The output of this compile target should have the same semantics as both `js` and `asm.js`, except the code can be run "natively" without a JavaScript VM (like Node). Because LLVM IR is extremely flexible, it can be compiled to most CPU architectures, and even use the Emscripten LLVM backend.
 
-- Python
-- LLVM IR
+In the future, this will likely be the way WebAssembly is supported.
+
+At the time of writing, the LLVM IR compile target lacks some low-level features like garbage collection.
