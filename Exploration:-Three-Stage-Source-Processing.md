@@ -1,5 +1,7 @@
 This is a proposal to divide processing into three distinct stages, each made distinct by the representation of the source code that it handles. This proposal is intended to make source transformations simpler and to decrease the complexity of the overall transformation process.
 
+**Update:** A flavor of this proposal has been merged into the main codebase. BType now uses two tiers of source nodes (rather than the three defined here).
+
 
 ## Overview
 
