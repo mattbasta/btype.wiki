@@ -24,7 +24,7 @@ The keywords `raise`, `catch`, and `finally` are introduced.
 
 `raise` can be used as a statement anywhere. It should be followed immediately by an expression that returns a string.
 
-`finally` and `catch` are used to define blocks within any scope that are used to handle panics. `catch` can be followed immediately by an identifier (to define the panic's name), and should subsequently be followed by a block that defines handling code for a panic. `finally` should be followed immediately by a block that defines code for cleaning up at the end of the execution of the function.
+`finally` and `catch` are used to define blocks within any scope that are used to handle panics (function declarations, function expressions, operator statements, and the object member variants of any of the above). `catch` can be followed immediately by an identifier (to accept a reference to the panic), and should subsequently be followed by a block that defines handling code for a panic. `finally` should be followed immediately by a block that defines code for cleaning up at the end of the execution of the function.
 
 ```btype
 func foo() {
@@ -50,9 +50,9 @@ func bar() {
 }
 ```
 
-There may be only one `catch` block and one `finally` block per scope. Variables defined inside the block are not available to the rest of the scope. If `finally` is defined, it must be the last statement in the scope. If `catch` is defined, it must be the last statement, or the second to last statement if a `finally` statement is present.
+There should be only one `catch` block per scope and there may only be one `finally` block per scope. If multiple `catch` blocks are defined, only the first will be triggered; additional `catch` blocks are available for future use. Variables defined inside the block are not available to the rest of the scope. If `finally` is defined, it must be the last statement in the scope. If `catch` is defined, it must be the last statement, or the second to last statement if a `finally` statement is present.
 
-Using a `return` statement inside a block short-circuits the block. `return` statements must be bare.
+`return` is not allowed inside a `finally` block.
 
 When a panic is raised, a copy of the string that's provided is inserted into the `message` field of a predefined global value of type `error`. The identifier used in each block simply provides a copy of this object (it is immutable).
 
@@ -156,6 +156,7 @@ parent();
 ```
 
 
-### Out of Memory Errors
+## Future Work
 
-If an OOM occurs, the error object has been preemptively allocated at the start of the program's execution, so it should not cause issues.
+- Support for extending the `error` type and adding matching support to `catch` blocks to allow for handing different types of panics.
+- Allow for `return` within `finally` to short-circuit a `finally` block.
