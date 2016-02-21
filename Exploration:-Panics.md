@@ -24,7 +24,7 @@ The keywords `raise`, `catch`, and `finally` are introduced.
 
 `raise` can be used as a statement anywhere. It should be followed immediately by an expression that returns a string.
 
-`finally` and `catch` are used to define blocks within any scope that are used to handle panics (function declarations, function expressions, operator statements, and the object member variants of any of the above). `catch` can be followed immediately by an identifier (to accept a reference to the panic), and should subsequently be followed by a block that defines handling code for a panic. `finally` should be followed immediately by a block that defines code for cleaning up at the end of the execution of the function.
+`finally` and `catch` are used to define blocks within any scope that are used to handle panics (function declarations, function expressions, operator statements, methods, constructors, object operator statements, etc.). `catch` can be followed immediately by an identifier (to accept a reference to the panic), and should subsequently be followed by a block that defines handling code for a panic. `finally` should be followed immediately by a block that defines code for cleaning up at the end of the execution of the function.
 
 ```btype
 func foo() {
