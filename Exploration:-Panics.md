@@ -84,11 +84,15 @@ Operator overloading functions may not contain `catch` or `finally` statements a
 ### Built-in panics
 
 - **Accessing out-of-bounds array elements:** "index N is outside the bounds of the array"
-- **Division by zero:** "divide by zero"
-- **Out-of-memory:** "out of memory"
-- **Null-dereferencing errors:** "accessing member 'X' on null object"
-- **Null function call errors:** "call to function set to null"
+- **Null-dereferencing errors:** "accessing member 'X' on null object" (e.g., `(null as Foo?).bar`)
+- **Null function call errors:** "call to function set to null" (e.g., `(null as func<>?)()`)
+- **Cast from null:** "null value cast to non-nullable type" (e.g., `(null as Foo?) as Foo`)
 
+
+#### Runtime errors that do not raise panics
+
+- **Division by zero:** Dividing by zero yields the double-precision floating point representation of infinity or negative infinity.
+- **Out-of-memory:** Memory-related exceptions are handled by the VM or runtime of the compile target. That is, the `js` compile target may choose to allow the browser or JavaScript runtime to crash, while the `asmjs` compile target may choose to resize the typed array heap. A compile target may choose to raise a panic (in the style of OOM errors on the JVM), but this is to be defined by the implementation.
 
 ### Nested Panics
 
