@@ -160,3 +160,4 @@ parent();
 
 - Support for extending the `error` type and adding matching support to `catch` blocks to allow for handing different types of panics.
 - Allow for `return` within `finally` to short-circuit a `finally` block.
+- Consider `catch` and `finally` in the root of a module to globally handle uncaught exceptions and provide cleanup
