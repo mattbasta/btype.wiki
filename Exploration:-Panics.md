@@ -13,7 +13,13 @@ object error {
     final int:line;
     final int:column;
     final str:sourceFuncName;
-    final str:sourceObjectName;
+
+    constructor(str:message, int:line, int:column, str:sourceFuncName) {
+        self.message = message;
+        self.line = line;
+        self.column = column;
+        self.sourceFuncName = sourceFuncName;
+    }
 }
 ```
 
