@@ -82,6 +82,25 @@ var y = x as NotSpecific; # Fine, as NotSpecific is less specific than Specific
 var z = x as VerySpecific; # Compilation error, since `otherMethod` is not available on Specific
 ```
 
+### `switchtype`
+
+In a `switchtype` block, interfaces will only match themselves and not valid implementations.
+
+```btype
+interface Foo {}
+object Bar {}
+
+func Foo:curiosity() {
+    return (new Bar()) as Foo;
+}
+
+var instance = curiosity();
+switchtype instance {
+    case Bar {}  # Will never be hit
+    case Foo {}  # Will always be hit
+}
+```
+
 ### Implementation
 
 *This section of the proposal is optional for individual BType implementations.*
