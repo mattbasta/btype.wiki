@@ -14,7 +14,7 @@ object error {
     final int:column;
     final str:sourceFuncName;
 
-    constructor(str:message, int:line, int:column, str:sourceFuncName) {
+    new(str:message, int:line, int:column, str:sourceFuncName) {
         self.message = message;
         self.line = line;
         self.column = column;
