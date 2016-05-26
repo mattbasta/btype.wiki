@@ -100,35 +100,6 @@ function doSet(newValue) {
 }
 ```
 
-
-## Mutable Methods
-
-While methods cannot be modified, members of type `func` can.
-
-```btype
-object Foo {
-    int:value;
-    func<null, Foo, int>:setValue = func(Foo:self, int:x) {
-        self.value = x;
-    };
-}
-
-var x = new Foo();
-
-x.setValue(123); # Partial function application still occurs
-# x.value == 123
-
-x.setValue = func(Foo:self, int:x) {
-    self.value = x + 2;
-};
-
-x.setValue(10); # Partial function application still occurs
-# x.value == 12
-```
-
-By only allowing the mutation of "methods" as members, a polymorphism implementation is greatly simplified. Memory usage of objects is also greatly reduced by default.
-
-
 ## `self` Reference
 
 Many other languages provide a `this` pointer to methods. In BType, an implicit `self` parameter is made available to methods and the object constructor:
@@ -162,3 +133,33 @@ object Foo {
 ```
 
 The type of the parameter that's defined must be the same as the object that the method is defined on.
+
+
+## Method References
+
+References to methods are created at the time the method is referenced in the code. This behavior may be counterintuitive compared to the behavior of other languages.
+
+```btype
+object Foo {
+    bar() {
+        # ...
+    }
+}
+
+const x = new Foo();
+
+# In this example, a new reference is taken each time.
+x.bar == x.bar  # false
+
+# In this example, each refN variable contains a different
+# reference.
+const ref1 = x.bar;
+const ref2 = x.bar;
+ref1 == ref2  # false
+
+# In this example, only one reference is taken. References
+# are equal only to themselves (i.e., their own instance).
+const method = x.bar;
+method == method  # true
+
+```
